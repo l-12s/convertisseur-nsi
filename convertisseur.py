@@ -62,8 +62,9 @@ def corp():
     print(base_b)
 
 
-corp()
-input()
+while not input("presser 'entrée' pour continuer ou espace pour terminer") == " ":
+    corp()
+
 
 
 
