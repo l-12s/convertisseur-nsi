@@ -1,3 +1,17 @@
+from tkinter import *
+from tkinter.messagebox import *
+from math import*
+
+root = Tk() # initialisation du module tkinter
+
+taille = (root.winfo_screenwidth(), root.winfo_screenheight()) # récupère la taille de l'écran (inutile)
+root.geometry(f"+{int(taille[0] * 0.05)}+{int(taille[1] * 0.05)}") # placement du coin supérieur gauche
+root.title("Le meilleur covertiseur du monde") # titre de la fenêtre
+
+## Il faut à présent un canevas pour pouvoir créer, dessiner ...
+graphique = Canvas(root, width = taille[0] * 0.5, height = taille[1] * 0.5, bg = "darkgrey") # création
+graphique.pack() # affichage du canevas
+
 def conv_de_b_en_10(nb_en_base_b, base_nb):
     """transphorme une base b en base 10 par l'addition de la multiplication
     de chaques chiffre de droite a gauche par base du nombre puissance sa
@@ -8,21 +22,21 @@ def conv_de_b_en_10(nb_en_base_b, base_nb):
     somme = 0
     for i in range(len(nb_en_base_b)): #creation de la liste de chaques chiffres
         liste_a_m = [int(convertion_lettre_et_chiffre(nb_en_base_b[i], 1))] + liste_a_m
-        print(liste_a_m)
+##        print(liste_a_m)
     for i in range(len(nb_en_base_b)): #multiplication de chaques thermes par base_nb puissance indice de la position dans la liste
         liste_a_m[i] = liste_a_m[i] * (base_nb ** i)
-        print(liste_a_m)
+##        print(liste_a_m)
     for carac in (liste_a_m):
         somme = somme + carac
     return somme
 
 def convertion_lettre_et_chiffre(x, y):
-    """ convertis chaques chiffres en lettres et inversements si y=1 cla renvoie obligatoirement un chiffre sinon cela renvoie une lettre
+    """ convertis chaques chiffres en lettres et inversements si y=1 cela renvoie obligatoirement un chiffre sinon cela renvoie une lettre
         entrée: x -> entier ou chaine
         sortie: sortie indice compteur -> entier ou chaine"""
     compteur = 0
-    lettres = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"]
-    chiffres = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+    lettres = list("abcdefghijklmnopqrstuvwxyz")
+    chiffres = list(range(10, 37))
     if y == 1: #on veux un chiffre
         if x in lettres:
             while x != lettres[compteur]:
@@ -56,29 +70,46 @@ def conv_de_10_en_b(nb_en_base_10, base_souhaite):
         base_b = base_b + str(carac)
     return base_b
 
-def corp():
-    b_en_10 = conv_de_b_en_10(input("veuiller renseigner votre nombre: "), int(input("Veuiller renserigner la base de voter nombre: ")))
-    base_b = conv_de_10_en_b(b_en_10, int(input("Veuiller renseigner la base souhaier: ")))
-    print(base_b)
+def clic_bouton():
+    """ Récupère la valeur entrée dans 'entree' et 'entree_base', la convertie en la base de 'sortie_base',
+        Affiche la valeur dans le champ 'sorti'
+        Entrée : aucune.
+        Sortie : aucune. """
+    valeur_nombre = entree.get() # on récupère la valeur entrée
+    valeur_base = int(entree_base.get()) # on récupère la valeur de la base d'entrée
+    valeur_base_sortie = int(sortie_base.get()) # on récupère la valeur de la base de sortie (celle dans laquel on doit convertir)
+    b_en_10 = conv_de_b_en_10(valeur_nombre, valeur_base)
+    base_b = conv_de_10_en_b(b_en_10, valeur_base_sortie)
+    entree.delete(0, len(valeur_nombre)) # on vide le champ d'entrée
+    entree_base.delete(0, len(entree_base.get()))
+    sortie_base.delete(0, len(sortie_base.get()))
+    showinfo(title = None, message = base_b)
+    return None
+
+## Création du bouton, avec le texte, la taille, la fonction exécutée SANS PARAMETRE !
+mon_bouton = Button(graphique, text = "Validation", width = 15, height = 2, command = clic_bouton) # création
+graphique.create_window((taille[0] * 0.5)/2, 500, window = mon_bouton) # on place le bouton sur le canevas
+
+graphique.create_text((taille[0] * 0.5)/2, 180, text = "Nombre d'entrée :") # statique
+
+entree = Entry(graphique)                                               #création du champ d'entrée pour le nombre initial
+graphique.create_window((taille[0] * 0.5)/2, 200, window = entree)
+
+graphique.create_text((taille[0] * 0.5)/2, 240, text = "base d'entrée :") # statique
+
+entree_base = Entry(graphique)                                         #création du champ d'entrée pour la base d'entrée
+graphique.create_window((taille[0] * 0.5)/2, 260, window = entree_base)
+
+graphique.create_text((taille[0] * 0.5)/2, 300, text = "base de sortie :")
+
+sortie_base = Entry(graphique)                                         #création du champ d'entrée pour la base d'entrée
+graphique.create_window((taille[0] * 0.5)/2, 320, window = sortie_base)
 
 
-while not input("presser 'entrée' pour continuer ou espace pour terminer") == " ":
-    corp()
-
-
-
-
-test hgdkjsikcjobicdkjlk
 
 
 
 
 
-
-
-
-
-
-
-
-
+root.mainloop() # boucle obligatoire pour exécuter le module tkinter.
+                # doit être la dernière ligne du code !
