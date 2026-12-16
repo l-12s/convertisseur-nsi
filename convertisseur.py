@@ -9,7 +9,7 @@ root.geometry(f"+{int(taille[0] * 0.05)}+{int(taille[1] * 0.05)}") # placement d
 root.title("Le meilleur covertiseur du monde") # titre de la fenêtre
 
 ## Il faut à présent un canevas pour pouvoir créer, dessiner ...
-graphique = Canvas(root, width = taille[0] * 0.5, height = taille[1] * 0.5, bg = "darkgrey") # création
+graphique = Canvas(root, width = taille[0] * 0.30, height = taille[1] * 0.75, bg = "#A9A9A9") # création
 graphique.pack() # affichage du canevas
 
 def conv_de_b_en_10(nb_en_base_b, base_nb):
@@ -88,22 +88,22 @@ def clic_bouton():
 
 ## Création du bouton, avec le texte, la taille, la fonction exécutée SANS PARAMETRE !
 mon_bouton = Button(graphique, text = "Validation", width = 15, height = 2, command = clic_bouton) # création
-graphique.create_window((taille[0] * 0.5)/2, 500, window = mon_bouton) # on place le bouton sur le canevas
+graphique.create_window((taille[0] * 0.3)/2, 500, window = mon_bouton) # on place le bouton sur le canevas
 
-graphique.create_text((taille[0] * 0.5)/2, 180, text = "Nombre d'entrée :") # statique
+graphique.create_text((taille[0] * 0.3)/2, 180, text = "Nombre d'entrée :") # statique
 
 entree = Entry(graphique)                                               #création du champ d'entrée pour le nombre initial
-graphique.create_window((taille[0] * 0.5)/2, 200, window = entree)
+graphique.create_window((taille[0] * 0.3)/2, 200, window = entree)
 
-graphique.create_text((taille[0] * 0.5)/2, 240, text = "base d'entrée :") # statique
+graphique.create_text((taille[0] * 0.3)/2, 240, text = "base d'entrée :") # statique
 
 entree_base = Entry(graphique)                                         #création du champ d'entrée pour la base d'entrée
-graphique.create_window((taille[0] * 0.5)/2, 260, window = entree_base)
+graphique.create_window((taille[0] * 0.3)/2, 260, window = entree_base)
 
-graphique.create_text((taille[0] * 0.5)/2, 300, text = "base de sortie :")
+graphique.create_text((taille[0] * 0.3)/2, 300, text = "base de sortie :")
 
 sortie_base = Entry(graphique)                                         #création du champ d'entrée pour la base d'entrée
-graphique.create_window((taille[0] * 0.5)/2, 320, window = sortie_base)
+graphique.create_window((taille[0] * 0.3)/2, 320, window = sortie_base)
 
 
 
